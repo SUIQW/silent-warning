@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1118">
+  <meta name="description" content="工程伦理互动短片《无声的预警》。当风险警告遇上进度压力，你会如何决定？">
+  <title>无声的预警 · 工程伦理互动短片</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="无声的预警首页"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>无声的预警<small>工程伦理互动短片</small></span></a>
+      <button class="quiet-button" id="helpButton" type="button"><span class="help-icon" aria-hidden="true">?</span>观看说明</button>
+    </header>
+
+    <main>
+      <div class="section-heading"><p class="eyebrow">工程伦理课大作业</p><ol class="journey" aria-label="观看流程"><li class="active" data-step="story">观看剧情</li><li data-step="choice">作出选择</li><li data-step="ending">走向结局</li></ol></div>
+
+      <section class="cinema" aria-label="互动影片播放器">
+        <div class="stage-toolbar"><div class="chapter"><span class="chapter-line" aria-hidden="true"></span><span id="chapterLabel">故事，即将开始</span></div><div class="stage-tools"><button class="quiet-button" id="skipButton" type="button" hidden>进入抉择</button><button class="quiet-button" id="fullscreenButton" type="button" aria-label="将影片区域切换为全屏"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg><span>全屏</span></button></div></div>
+        <div id="stage" class="stage" data-screen="lobby">
+          <video id="film" controls playsinline preload="metadata" poster="control-room.png" hidden aria-label="无声的预警影片"></video>
+
+          <section class="screen lobby-screen" id="lobbyScreen" aria-labelledby="filmTitle">
+            <div class="lobby-content"><p class="film-kicker"><span></span>当风险警告遇上进度压力</p><h1 id="filmTitle">无声的预警</h1><p class="film-subtitle">一次签字，三种回响。</p><p class="film-description">异常尚未解释，交付期限迫近。<br>站在工程师林远的位置，作出你的决定。</p><button class="primary-button start-button" id="startButton" type="button"><svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M6 3.5v13L16 10z"/></svg>开始观看</button><p class="start-note">前置剧情结束后，由你选择故事的走向</p></div><div class="lobby-caption" aria-hidden="true">SILENT WARNING<span>AN ENGINEERING ETHICS STORY</span></div>
+          </section>
+
+          <section class="screen choice-screen" id="choiceScreen" hidden aria-labelledby="choiceTitle">
+            <div class="choice-content"><p class="eyebrow">关键抉择</p><h2 id="choiceTitle" tabindex="-1">如果你是林远，<br>你会如何决定？</h2><p class="choice-intro">异常尚未解释，试验等待启动。<br>此刻，你需要给出技术确认意见。</p><div class="choice-list">
+              <button class="choice-card" type="button" data-choice="a"><span class="choice-letter">A</span><span class="choice-copy"><strong>签字同意，按计划启动</strong><small>继续试验，并加强运行监测</small></span><span class="watched-label" data-watched="a" hidden>已观看</span></button>
+              <button class="choice-card" type="button" data-choice="b"><span class="choice-letter">B</span><span class="choice-copy"><strong>拒绝签字，坚持暂停检查</strong><small>在现有依据不足时，暂缓启动</small></span><span class="watched-label" data-watched="b" hidden>已观看</span></button>
+              <button class="choice-card" type="button" data-choice="c"><span class="choice-letter">C</span><span class="choice-copy"><strong>拒绝签字，申请正式复核</strong><small>提交原始记录，让异议进入决策</small></span><span class="watched-label" data-watched="c" hidden>已观看</span></button>
+            </div><p class="choice-note">选择一项，继续观看对应结局<span class="desktop-hint">也可按键盘 1 / 2 / 3</span></p></div>
+          </section>
+
+          <section class="screen result-screen" id="resultScreen" hidden aria-labelledby="resultTitle"><div class="result-content"><p class="eyebrow" id="resultEyebrow">结局回响</p><h2 id="resultTitle" tabindex="-1"></h2><p class="result-summary" id="resultSummary"></p><div class="ethics-card"><p id="ethicsLabel"></p><blockquote id="ethicsMessage"></blockquote></div><div class="result-actions"><button class="primary-button" id="chooseAgainButton" type="button">重新选择</button><button class="secondary-button" id="replayButton" type="button">重看本结局</button></div><button class="text-button" id="restartButton" type="button">从头观看故事</button></div></section>
+
+          <div class="loading-indicator" id="loadingIndicator" role="status" hidden><span class="spinner" aria-hidden="true"></span>正在载入影片</div>
+          <section class="playback-error" id="errorScreen" hidden role="alert"><h2>影片暂时无法播放</h2><p id="errorMessage">请稍后重试。</p><button class="primary-button" id="retryButton" type="button">重新载入</button><button class="text-button" id="errorBackButton" type="button">返回</button></section>
+        </div>
+        <div class="cinema-footer"><p id="screenHint">戴上耳机，进入这场关于责任的选择。</p><span class="film-badge">互动剧情</span></div>
+      </section>
+
+      <section class="closing-note" aria-label="影片主题"><span class="note-rule" aria-hidden="true"></span><p>风险预警不应被沉默，<br class="mobile-break">工程师的反对是最重要的责任。</p><span class="note-rule" aria-hidden="true"></span></section>
+      <footer class="site-footer"><span>工程伦理 · 风险沟通 · 专业责任</span><span>每一次选择，都有回响。</span></footer>
+    </main>
+  </div>
+
+  <dialog id="helpDialog" aria-labelledby="helpTitle"><div class="dialog-head"><h2 id="helpTitle">观看说明</h2><button id="closeHelpButton" class="icon-button" aria-label="关闭观看说明" type="button">×</button></div><p>先观看前置剧情。影片结束后，选择林远的行动，网页会自动播放对应结局。</p><p>结局结束后，可重新选择其他路线，也可以重看或从头开始。</p><p>播放时可以拖动进度条；选择界面支持键盘 1、2、3。全屏模式下按 Esc 可退出。</p><p class="dialog-note">已观看标记仅保存在当前浏览器，不记录或上传你的选择。</p></dialog>
+  <div id="liveStatus" class="sr-only" aria-live="polite"></div>
+</body>
+</html>
